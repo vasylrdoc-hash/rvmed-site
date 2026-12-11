@@ -187,6 +187,10 @@ footer{font-size:.875rem;color:var(--muted);padding:1.5rem 0}
 @media (max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.doctor{grid-template-columns:1fr}.hdr .btn{display:none}}
 .price-list{list-style:none;margin:0;padding:0;max-width:44rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.95rem 1.25rem;border-top:1px solid var(--line);color:var(--ink-2)}.price-list li:first-child{border-top:0}.price-list b{color:var(--ink);font-weight:600;white-space:nowrap}.price-note{margin:.85rem 0 0;color:var(--muted);font-size:.95rem;max-width:44rem}
+/* Плавна поява блоків при прокручуванні — як на головній */
+.reveal-pending{opacity:0;transform:translateY(14px)}
+.reveal-in{opacity:1;transform:none;transition:opacity 600ms cubic-bezier(.2,.7,.2,1),transform 600ms cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal-pending{opacity:1;transform:none}.reveal-in{transition:none}}
 </style>
 </head>
 <body>
@@ -311,5 +315,29 @@ footer{font-size:.875rem;color:var(--muted);padding:1.5rem 0}
 <footer><div class="wrap">© Кабінет ультразвукової діагностики у Миколаєві · <a href="https://rvmed.com.ua/">rvmed.com.ua</a></div></footer>
 
 <script data-goatcounter="https://rvmed.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* Плавна поява блоків при прокручуванні. Без залежностей; вимикається, якщо в системі обрано «менше руху». */
+(function () {
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var targets = document.querySelectorAll("main section h2, main .sec-lead, main .card, main .ticks, main .price-list, main .price-note, main .steps, main .doctor, main details, main .disclaimer, main .contacts");
+  var vh = window.innerHeight;
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      el.style.transitionDelay = Math.min(n++ * 70, 280) + "ms";
+      el.classList.add("reveal-in");
+      el.classList.remove("reveal-pending");
+      io.unobserve(el);
+      setTimeout(function () { el.style.transitionDelay = ""; }, 900);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  Array.prototype.forEach.call(targets, function (el) {
+    if (el.getBoundingClientRect().top > vh) { el.classList.add("reveal-pending"); io.observe(el); }
+  });
+})();
+</script>
 </body>
 </html>

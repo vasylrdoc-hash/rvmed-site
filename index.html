@@ -535,6 +535,9 @@ button, input { font: inherit; color: inherit; }
 .mobile-menu__contact .btn { margin-top: var(--s-3); }
 .mobile-menu__address { margin-top: var(--s-3); color: var(--muted); font-size: var(--fs-small); }
 body.menu-open { overflow: hidden; }
+/* М'яка поява мобільного меню (вимикається через prefers-reduced-motion) */
+.mobile-menu:not([hidden]) { animation: menu-in 220ms var(--ease); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
 .hero { padding-block: clamp(2.5rem, 1rem + 5vw, 5rem) clamp(1rem, 0rem + 3vw, 3rem); overflow: clip; }
 .hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: center; }
@@ -551,13 +554,6 @@ body.menu-open { overflow: hidden; }
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 11%, #000 78%, transparent 100%);
   mask-composite: intersect; }
-.scan { width: 100%; height: auto; overflow: visible; }
-.scan__arc { stroke: var(--teal); stroke-width: 2; }
-.scan__scale path { stroke: var(--muted); stroke-width: 1.2; fill: none; }
-.scan__scale .scan__focus { fill: var(--teal); stroke: none; }
-.scan__labels text { font-family: var(--font-mono); font-size: 13px; fill: var(--muted); }
-.scan__sweep { transform-box: view-box; transform-origin: 320px 36px; animation: sweep 7s var(--ease) infinite alternate; }
-@keyframes sweep { from { transform: rotate(-34deg); } to { transform: rotate(34deg); } }
 .hero__caption { display: flex; justify-content: flex-end; gap: var(--s-4); margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
 .services__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: start; }
@@ -775,7 +771,6 @@ body.menu-open { overflow: hidden; }
   .channel + .channel { border-top: 1px solid rgb(185 198 214 / .22); }
   .channel--help { display: flex; margin-top: 0; align-items: stretch; }
   .channel--help .channel__actions { width: 100%; }
-  .scan__labels { display: none; }
   .location__actions .btn { flex: 1 1 100%; }
   .route ol.route__steps { grid-template-columns: 1fr; margin-top: var(--s-5); }
   .route__step { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--s-3); }
@@ -804,7 +799,6 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
-  .scan__sweep { display: none; }
   .reveal-pending { opacity: 1; transform: none; }
 }
 
